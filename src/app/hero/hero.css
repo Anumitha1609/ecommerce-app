@@ -1,0 +1,40 @@
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:50px 80px;
+  background-color: #fbf5f5;
+}
+
+.content{
+  width:50%;
+}
+
+.content h1{
+  font-size:70px;
+  line-height:1.1;
+}
+
+.content span{
+  color:#a52a2a;
+}
+
+.badge{
+  background:#edadad;
+  padding:10px 20px;
+  border-radius:20px;
+}
+
+.explore{
+  margin-top:20px;
+  background:#a52a2a;
+  color:rgb(255, 253, 253);
+  border:none;
+  padding:15px 25px;
+  border-radius:30px;
+}
+
+.image img {
+  width: 450px;
+  border-radius: 10px;
+}

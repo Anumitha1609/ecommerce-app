@@ -1,0 +1,48 @@
+<section class="about-section">
+  <!-- Left: Images -->
+  <div class="about-images">
+    <div class="main-img-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600"
+        alt="Our restaurant interior"
+        class="main-img"
+      />
+      <div class="badge-years">
+        <span class="badge-number">15+</span>
+        <span class="badge-label">Years of</span>
+        <span class="badge-label">Passion</span>
+      </div>
+    </div>
+    <div class="secondary-img-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400"
+        alt="Plated dish"
+        class="secondary-img"
+      />
+    </div>
+  </div>
+
+  <!-- Right: Content -->
+  <div class="about-content">
+    <p class="eyebrow">Our Journey</p>
+    <h2>Where Every Dish Tells <span class="highlight">A Story</span></h2>
+    <div class="underline"></div>
+    <p class="about-desc">
+      Born from a grandmother's kitchen in 2009, Flavoré started with one recipe
+      and a belief that real food changes everything. Today we serve over 2,000
+      guests weekly — but the soul of that first kitchen still lives in every bite.
+    </p>
+
+    <div class="features-list">
+      <div class="feature-item" *ngFor="let f of features">
+        <div class="feature-icon" [style.background]="f.bg">{{ f.icon }}</div>
+        <div>
+          <p class="feature-title">{{ f.title }}</p>
+          <p class="feature-desc">{{ f.desc }}</p>
+        </div>
+      </div>
+    </div>
+
+    <a routerLink="/menu" class="cta-btn">🍽️ Explore Our Menu</a>
+  </div>
+</section>

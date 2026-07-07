@@ -1,0 +1,39 @@
+<!-- menu.html -->
+<section class="menu-section">
+  <div class="menu-header">
+    <p class="eyebrow">What's Cooking</p>
+    <h2>Our Delicious <span class="highlight">Menu</span></h2>
+    <div class="underline"></div>
+  </div>
+
+  <div class="categories">
+    <button
+      *ngFor="let cat of categories"
+      [class.active]="activeCategory === cat"
+      (click)="setCategory(cat)"
+      class="cat-btn">
+      {{ cat }}
+    </button>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card" *ngFor="let item of filteredItems">
+      <div class="card-image">
+        <img [src]="item.image" [alt]="item.name" />
+        <span *ngIf="item.badge" class="badge" [style.background]="item.badgeColor">
+          ⭐ {{ item.badge }}
+        </span>
+        <button class="like-btn" (click)="toggleLike(item)">
+          <span>{{ item.liked ? '❤️' : '🤍' }}</span>
+        </button>
+      </div>
+      <div class="card-body">
+        <p class="cat-label">{{ item.category | uppercase }}</p>
+        <h3>{{ item.name }}</h3>
+        <p class="desc">{{ item.description }}</p>
+        <div class="card-footer">
+          <div class="pricing">
+            <span class="price">\${{ item.price.toFixed(2) }}</span>
+            <span class="original-price" *ngIf="item.originalPrice">\${{ item.originalPrice.toFixed(2) }}</span>
+            <div class="rating">
+              ⭐ <span>({{ item.reviews }})

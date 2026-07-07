@@ -1,0 +1,35 @@
+<section class="reviews-section">
+  <div class="reviews-header">
+    <p class="eyebrow">What People Say</p>
+    <h2>Our Customers <span class="highlight">Feedback</span></h2>
+    <div class="underline"></div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card" *ngFor="let review of visibleReviews">
+      <div class="card-top">
+        <div class="stars">
+          <span *ngFor="let s of getStars(review.stars)">★</span>
+        </div>
+        <span class="quote-icon">”</span>
+      </div>
+      <p class="review-text">{{ review.text }}</p>
+      <div class="reviewer">
+        <img [src]="review.avatar" [alt]="review.name" class="avatar" />
+        <div>
+          <p class="reviewer-name">{{ review.name }}</p>
+          <p class="reviewer-role">{{ review.role }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dots">
+    <span
+      *ngFor="let dot of dots"
+      class="dot"
+      [class.active]="currentSlide === dot"
+      (click)="goToSlide(dot)">
+    </span>
+  </div>
+</section>
